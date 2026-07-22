@@ -37,54 +37,104 @@ deployment.
 
 ## Prerequisites
 
-Install Robonix and run `rbnx setup` from its source root. Install ROS 2 Jazzy,
-JDK 17, a Forge-compatible OpenGL environment, and access to a Minecraft
-1.20.4 server. NVIDIA unattended rendering additionally requires a usable
-NVIDIA driver and permission to start the configured Xorg display.
+Install a Rust toolchain, ROS 2 Jazzy, JDK 17, a Forge-compatible OpenGL
+environment, and Git. The bot also needs access to a Minecraft 1.20.4 server.
+NVIDIA unattended rendering additionally requires a usable NVIDIA driver and
+permission to start the configured Xorg display.
 
-Copy the environment template and fill in the VLM credentials without
-committing them:
+## Quick start
+
+### 1. Install Robonix
+
+The following commands install the Robonix revision validated for this
+deployment. Skip this step when that revision is already installed and
+registered with `rbnx setup`.
 
 ```bash
+git clone --recursive https://github.com/syswonder/robonix.git
+cd robonix
+git fetch origin 74b4ca0f7c0db3c237730321753501e12646c626
+git checkout 74b4ca0f7c0db3c237730321753501e12646c626
+git submodule update --init --recursive
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+make install
+cd ..
+```
+
+### 2. Clone and configure the deployment
+
+Only this repository is required. `rbnx build` downloads the four selected
+primitive, service, and skill packages at their published `v0.1.0` tags.
+
+```bash
+git clone https://github.com/syswonder/robot-syswonder-minecraft_bot.git
+cd robot-syswonder-minecraft_bot
 cp .env.example .env
+```
+
+Edit `.env` before continuing. At minimum, set `VLM_API_KEY`, point
+`JAVA17_HOME` at a Temurin 17 installation, and set `MC_HOST` and `MC_PORT` to
+the Minecraft server. Keep the provided ROS 2 Jazzy setup path unless ROS is
+installed elsewhere. Select the NVIDIA launcher only when its Xorg
+requirements are available.
+
+Load the environment and check the two required runtime installations:
+
+```bash
 set -a
 . ./.env
 set +a
+"$JAVA17_HOME/bin/java" -version
+test -f "$RBNX_MINECRAFT_ROS_SETUP"
 ```
 
-## Build and start
+### 3. Build and start
 
-After the four package repositories publish `v0.1.0`, build and boot the
-release manifest:
+Build the deployment from the four remote package tags, then start it:
 
 ```bash
 rbnx build -f robonix_manifest.yaml
 rbnx boot -f robonix_manifest.yaml
 ```
 
-For development before the first remote release, place all five repositories
-as siblings under one directory and use the local manifest:
+The build succeeds when its summary reports zero failed packages. The Forge
+client then joins `MC_HOST:MC_PORT`; the framebuffer viewer is available at
+`http://127.0.0.1:8765`, and Scene is available at
+`http://127.0.0.1:50107`.
+
+### 4. Verify and stop
+
+In another terminal with the same `.env` loaded, inspect the registered
+capabilities or start a chat session:
+
+```bash
+rbnx caps -v
+rbnx chat
+```
+
+Press Ctrl-C in the boot terminal for an orderly lifecycle shutdown. If that
+terminal was lost, load `.env` and run:
+
+```bash
+rbnx shutdown -f robonix_manifest.yaml
+```
+
+## Local development
+
+To test unpublished changes, place all five repositories as siblings under
+one directory and use the local manifest:
 
 ```bash
 rbnx build -f robonix_manifest.local.yaml
 rbnx boot -f robonix_manifest.local.yaml
 ```
 
-The Forge development client joins `MC_HOST:MC_PORT`. The framebuffer viewer
-is available at `http://127.0.0.1:8765`, and Scene is available at
-`http://127.0.0.1:50107`.
-
-Use `rbnx caps -v` to inspect registered capabilities and `rbnx chat` to ask
-the agent to observe, navigate, interact with supported blocks, or explore.
-Press Ctrl-C in the boot terminal for an orderly lifecycle shutdown. If that
-terminal was lost, run:
+Stop that deployment with its matching manifest:
 
 ```bash
-rbnx shutdown -f robonix_manifest.yaml
+rbnx shutdown -f robonix_manifest.local.yaml
 ```
-
-Use `robonix_manifest.local.yaml` in the shutdown command when that was the
-selected boot manifest.
 
 ## Acceptance checks
 
