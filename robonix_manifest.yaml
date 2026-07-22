@@ -1,0 +1,83 @@
+manifestVersion: 1
+name: robonix-minecraft-bot-deploy
+
+catalog:
+  name: robonix.robot.syswonder.minecraft_bot
+  version: 0.1.0
+  description: Robonix deployment for an autonomous Minecraft player.
+  license: MulanPSL-2.0
+  tags: [robot, deploy, minecraft, simulation]
+  maintainers:
+    - ZZJJWarth <jzeng25@stu.pku.edu.cn>
+
+env:
+  # This deployment does not start a Zenoh router. Keep every ROS 2 process,
+  # including the Scene container, on the same peer-to-peer middleware.
+  RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+
+system:
+  atlas:
+    listen: 127.0.0.1:50051
+    log: info
+  executor:
+    listen: 127.0.0.1:50061
+    log: info
+  pilot:
+    listen: 127.0.0.1:50071
+    log: info
+    vlm:
+      upstream: ${VLM_BASE_URL}
+      api_key: ${VLM_API_KEY}
+      model: ${VLM_MODEL}
+      api_format: openai
+  liaison:
+    listen: 127.0.0.1:50081
+    log: info
+  soma:
+    listen: 127.0.0.1:50091
+    robot_yaml: soma.yaml
+  scene:
+    transport: ros2
+    web_port: 50107
+
+primitive:
+  - name: minecraft_mod
+    url: https://github.com/syswonder/primitive-syswonder-minecraft_bot-rbnx
+    branch: v0.1.0
+    config:
+      ready_timeout_ms: 120000
+
+service:
+  - name: minecraft_costmap
+    url: https://github.com/ZZJJWarth/service-minecraft-costmap-rbnx
+    branch: v0.1.0
+    config:
+      resolution: 0.25
+      size_m: 128.0
+      vertical_fov_deg: 70.0
+      odom_match_tolerance_sec: 1.0
+      pixel_stride: 12
+      max_depth_m: 32.0
+
+  - name: minecraft_navigation
+    url: https://github.com/ZZJJWarth/service-minecraft-navigation-rbnx
+    branch: v0.1.0
+    config:
+      robot_radius_m: 0.35
+      allow_unknown: false
+      linear_speed: 0.6
+      command_duration_sec: 0.25
+      goal_tolerance_m: 0.6
+      goal_timeout_sec: 120.0
+
+skill:
+  - name: minecraft_explore
+    url: https://github.com/ZZJJWarth/skill-minecraft-explore-rbnx
+    branch: v0.1.0
+    config:
+      min_frontier_cells: 3
+      max_frontier_distance_m: 12.0
+      obstacle_clearance_m: 0.35
+      done_quiet_sec: 15.0
+      nav_goal_timeout_sec: 120.0
+      max_speed_m_s: 0.5
