@@ -24,11 +24,11 @@ is verified again for every deployment release.
 
 - `syswonder/primitive-syswonder-minecraft_bot-rbnx` provides camera,
   chassis, exact perception, inventory, block breaking, and item deposit.
-- `ZZJJWarth/service-minecraft-costmap-rbnx` converts depth and exact odometry
+- `syswonder/service-minecraft-costmap-rbnx` converts depth and exact odometry
   into an occupancy grid and map pose.
-- `ZZJJWarth/service-minecraft-navigation-rbnx` plans and follows bounded A*
+- `syswonder/service-minecraft-navigation-rbnx` plans and follows bounded A*
   paths through the occupancy grid.
-- `ZZJJWarth/skill-minecraft-explore-rbnx` explores reachable frontiers and
+- `syswonder/skill-minecraft-explore-rbnx` explores reachable frontiers and
   observes the surroundings.
 
 All runtime dependencies are selected by capability contracts through Atlas;

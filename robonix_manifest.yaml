@@ -49,7 +49,7 @@ primitive:
 
 service:
   - name: minecraft_costmap
-    url: https://github.com/ZZJJWarth/service-minecraft-costmap-rbnx
+    url: https://github.com/syswonder/service-minecraft-costmap-rbnx
     branch: v0.1.0
     config:
       resolution: 0.25
@@ -60,7 +60,7 @@ service:
       max_depth_m: 32.0
 
   - name: minecraft_navigation
-    url: https://github.com/ZZJJWarth/service-minecraft-navigation-rbnx
+    url: https://github.com/syswonder/service-minecraft-navigation-rbnx
     branch: v0.1.0
     config:
       robot_radius_m: 0.35
@@ -72,7 +72,7 @@ service:
 
 skill:
   - name: minecraft_explore
-    url: https://github.com/ZZJJWarth/skill-minecraft-explore-rbnx
+    url: https://github.com/syswonder/skill-minecraft-explore-rbnx
     branch: v0.1.0
     config:
       min_frontier_cells: 3
