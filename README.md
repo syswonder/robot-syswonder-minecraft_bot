@@ -21,7 +21,7 @@ is verified again for every deployment release.
 
 ## Packages
 
-- `syswonder/primitive-syswonder-minecraft_bot-rbnx` (`v1.2`) provides camera,
+- `syswonder/primitive-syswonder-minecraft_bot-rbnx` (`main`) provides camera,
   chassis, Twist control, LiDAR, exact perception, live player state,
   inventory, automatic aiming, block breaking, and item deposit.
 - `syswonder/service-map-rbnx` (`main`) runs RTAB-Map using the collision

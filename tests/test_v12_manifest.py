@@ -70,14 +70,18 @@ class V12ManifestAdaptationTest(unittest.TestCase):
                     config["fixed_links"],
                 )
 
-    def test_catalog_manifest_uses_v12_primitive_and_official_services(self) -> None:
+    def test_catalog_manifest_uses_upstream_primitive_and_official_services(self) -> None:
         manifest = load_yaml("robonix_manifest.yaml")
         primitive = next(
             entry
             for entry in manifest["primitive"]
             if entry["name"] == "minecraft_mod"
         )
-        self.assertEqual(primitive["branch"], "v1.2")
+        self.assertEqual(
+            primitive["url"],
+            "https://github.com/syswonder/primitive-syswonder-minecraft_bot-rbnx",
+        )
+        self.assertEqual(primitive["branch"], "main")
         self.assertTrue(primitive["config"]["use_sim_time"])
         self.assertEqual(
             primitive["config"]["intrinsics_topic"],

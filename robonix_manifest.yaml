@@ -43,7 +43,7 @@ system:
 primitive:
   - name: minecraft_mod
     url: https://github.com/syswonder/primitive-syswonder-minecraft_bot-rbnx
-    branch: v1.2
+    branch: main
     config:
       ready_timeout_ms: 120000
       use_sim_time: true
