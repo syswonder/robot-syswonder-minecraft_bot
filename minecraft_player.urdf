@@ -19,10 +19,6 @@
     </collision>
   </link>
 
-  <link name="minecraft_camera_optical_frame"/>
-  <joint name="minecraft_view_to_camera" type="fixed">
-    <parent link="minecraft_view_base"/>
-    <child link="minecraft_camera_optical_frame"/>
-    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
-  </joint>
+  <!-- The primitive publishes minecraft_view_base -> minecraft_camera_optical_frame
+       dynamically because the Minecraft first-person camera follows pitch. -->
 </robot>
